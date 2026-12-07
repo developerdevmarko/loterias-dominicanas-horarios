@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Horarios y Estadísticas de Loterías Dominicanas</title>
+<meta name="description" content="Herramienta abierta de referencia: horarios de la Lotería Nacional, Leidsa, Loteka y Loto Real, próximo sorteo, conversión de hora y probabilidades de cada jugada.">
+<link rel="canonical" href="https://GITHUB_USER.github.io/REPO_NAME/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portal de Horarios y Estadísticas de Loterías Dominicanas">
+<meta property="og:description" content="Horarios, próximo sorteo, conversión de hora y probabilidades. Código abierto.">
+<meta property="og:locale" content="es_DO">
+<style>
+:root{--ink:#111a24;--bg:#f3f5f8;--panel:#ffffff;--line:#d5dbe3;--deep:#0d2b45;--teal:#0f7a6c;--amber:#c9861a;--mute:#5a6675;--chip:#e7f3f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.bar{background:var(--deep);color:#fff}
+.in{max-width:980px;margin:0 auto;padding:0 18px}
+.bar .in{padding-top:26px;padding-bottom:22px}
+.tag{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#9fd8cf;margin:0 0 10px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.bar p{margin:0;max-width:62ch;color:#d6e0ea}
+main.in{padding-top:22px;padding-bottom:56px;display:flex;flex-direction:column;gap:22px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+h2{font-size:20px;line-height:1.25;margin:0 0 6px;color:var(--deep);text-wrap:balance}
+h2+p{margin-top:0;color:var(--mute)}
+p{margin:0 0 12px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fbfcfd}
+.card small{display:block;font:600 12px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.big{font-size:22px;font-weight:700;line-height:1.2}
+.sub{color:var(--mute);font-size:14px}
+.main-link{border-left:5px solid var(--amber);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.main-link p{margin:0;max-width:52ch}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none}
+.btn:hover{background:#0b6256}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filters button,.tz select{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tz{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.tz select{border-radius:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+td:nth-child(2){white-space:normal;min-width:220px}
+th{background:var(--chip);position:sticky;top:0}
+caption{caption-side:bottom;text-align:left;color:var(--mute);font-size:13px;padding-top:8px}
+.op{display:inline-block;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;padding:4px 7px;border-radius:4px;background:var(--chip);color:var(--teal)}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+a{color:var(--teal);font-weight:600}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+footer{color:var(--mute);font-size:14px}
+@media (max-width:520px){h1{font-size:24px}section{padding:16px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+<p class="tag">HERRAMIENTA ABIERTA · REPÚBLICA DOMINICANA</p>
+<h1>Portal de Horarios y Estadísticas de Loterías Dominicanas</h1>
+<p>Una referencia rápida y de código abierto: a qué hora sortea cada lotería, cuál es el próximo sorteo y qué probabilidad tiene cada jugada.</p>
+</div></header>
+
+<main class="in">
+
+<section aria-labelledby="h-next">
+<h2 id="h-next">Próximo sorteo</h2>
+<p>Calculado con la hora de República Dominicana (UTC−4, sin horario de verano).</p>
+<div class="next">
+<div class="card"><small>Sale ahora</small><div class="big" id="nx-name">Calculando…</div><div class="sub" id="nx-when"></div></div>
+<div class="card"><small>Faltan</small><div class="big" id="nx-left">—</div><div class="sub">La cuenta se actualiza sola.</div></div>
+<div class="card"><small>Hora en RD</small><div class="big" id="nx-now">—</div><div class="sub" id="nx-day"></div></div>
+</div>
+</section>
+
+<section class="main-link" aria-label="Resultados">
+<p><strong>¿Buscas los números y no la hora?</strong> Esta herramienta solo muestra horarios. Los resultados del día están en un portal informativo independiente.</p>
+<a class="btn" href="https://loteriasdominiicanas.com/">Loterías Dominicanas de Hoy</a>
+</section>
+
+<section aria-labelledby="h-tabla">
+<h2 id="h-tabla">Guía completa de horarios</h2>
+<p>Filtra por lotería y elige tu ciudad para ver cada sorteo en tu hora local.</p>
+<div class="filters" role="group" aria-label="Filtrar por lotería">
+<button type="button" data-op="all" aria-pressed="true">Todas</button>
+<button type="button" data-op="Nacional" aria-pressed="false">Lotería Nacional</button>
+<button type="button" data-op="Leidsa" aria-pressed="false">Leidsa</button>
+<button type="button" data-op="Loteka" aria-pressed="false">Loteka</button>
+<button type="button" data-op="Loto Real" aria-pressed="false">Loto Real</button>
+</div>
+<div class="tz"><label for="tz">Ver también en hora de</label>
+<select id="tz">
+<option value="America/Santo_Domingo">Santo Domingo (sin conversión)</option>
+<option value="America/New_York">Nueva York / Florida</option>
+<option value="America/Puerto_Rico">Puerto Rico</option>
+<option value="Europe/Madrid">Madrid</option>
+</select></div>
+<div class="scroll"><table>
+<caption>Horarios de referencia. Pueden cambiar en feriados y sorteos especiales; confirma con el operador.</caption>
+<thead><tr><th scope="col">Lotería</th><th scope="col">Sorteo</th><th scope="col">Días</th><th scope="col">Hora RD</th><th scope="col" id="th-tz">Tu hora</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="h-dom">
+<h2 id="h-dom">Lo que cambia según el día</h2>
+<ul>
+<li><strong>Domingo:</strong> la Quiniela de la Lotería Nacional pasa de las 9:00 p. m. a las 6:00 p. m., y los sorteos de Leidsa, de las 8:55 p. m. a las 3:55 p. m.</li>
+<li><strong>Miércoles y sábado:</strong> Loto Más de Leidsa. <strong>Lunes y jueves:</strong> MegaLotto de Loteka. <strong>Martes y viernes:</strong> Loto de Loto Real.</li>
+<li><strong>Días sin sorteo de la Lotería Nacional:</strong> 1 y 21 de enero, 27 de febrero, jueves, viernes y sábado santos, 16 de agosto, 24 de septiembre, y 24, 25 y 31 de diciembre.</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-prob">
+<h2 id="h-prob">Estadística básica de cada jugada</h2>
+<p>Una quiniela publica tres números del 00 al 99. Estas probabilidades salen de contar combinaciones, con los tres números distintos.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Jugada</th><th scope="col">Qué tiene que pasar</th><th scope="col">Cuenta</th><th scope="col">Probabilidad</th></tr></thead>
+<tbody>
+<tr><td>Quiniela en primera</td><td>Tu número sale en la primera posición</td><td>1 de 100</td><td>1 %</td></tr>
+<tr><td>Quiniela</td><td>Tu número sale en cualquiera de las tres</td><td>3 de 100</td><td>3 %</td></tr>
+<tr><td>Palé</td><td>Tus dos números están entre los tres</td><td>3 de 4,950</td><td>1 entre 1,650</td></tr>
+<tr><td>Tripleta</td><td>Tus tres números son los tres del sorteo</td><td>1 de 161,700</td><td>1 entre 161,700</td></tr>
+</tbody>
+</table></div>
+<p style="margin-top:12px">Cada sorteo es independiente del anterior. Que un número haya salido mucho este mes no lo hace más ni menos probable mañana.</p>
+</section>
+
+<section aria-labelledby="h-rec">
+<h2 id="h-rec">Recursos y guías</h2>
+<p>Páginas de referencia relacionadas y los sitios de cada operador.</p>
+<ul>
+<li><a href="https://horarios-loterias-rd.web.app/">Horarios de las loterías dominicanas 2026</a>: el día de sorteos en orden y tablas por lotería.</li>
+<li><a href="https://horarios-loterias-rd.web.app/estadisticas-quinielas.html">Quiniela, palé y tripleta</a>: cómo funciona cada jugada y de dónde salen las probabilidades.</li>
+<li><a href="https://horarios-loterias-rd.web.app/historia-loteria-nacional.html">Historia de la Lotería Nacional</a>: de 1882 a hoy, con fechas y leyes.</li>
+</ul>
+<p><strong>Operadores (fuente oficial de cada resultado):</strong> <a href="https://loterianacional.gob.do/" rel="nofollow noopener">Lotería Nacional</a> · <a href="https://www.leidsa.com/" rel="nofollow noopener">Leidsa</a> · <a href="https://loteka.com.do/" rel="nofollow noopener">Loteka</a> · <a href="https://lotoreal.com.do/" rel="nofollow noopener">Loto Real</a></p>
+</section>
+
+<footer>Proyecto independiente y de código abierto, sin vínculo con ninguna lotería. No vende jugadas ni publica pronósticos. Los juegos de azar son para mayores de 18 años.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  // dias: 0=domingo ... 6=sábado. Horas en hora de República Dominicana (UTC-4 fijo).
+  var L2S = [1, 2, 3, 4, 5, 6], TODOS = [0, 1, 2, 3, 4, 5, 6];
+  var SORTEOS = [
+    { op: "Loto Real", n: "Quiniela, Quinielita, Loto Pool, Nueva Yol Real", d: TODOS, h: 12, m: 55 },
+    { op: "Loteka", n: "Quiniela Loteka Día", d: TODOS, h: 13, m: 30 },
+    { op: "Nacional", n: "Gana Más, Juega Más Pega Más", d: TODOS, h: 14, m: 30 },
+    { op: "Leidsa", n: "Quiniela Palé, Loto Pool, Pega 3 Más, Super Kino TV", d: [0], h: 15, m: 55 },
+    { op: "Nacional", n: "Quiniela de la noche", d: [0], h: 18, m: 0 },
+    { op: "Loteka", n: "Quiniela Mega Decenas, Mega Chances, Toca 3", d: TODOS, h: 19, m: 55 },
+    { op: "Loteka", n: "MegaLotto", d: [1, 4], h: 19, m: 55 },
+    { op: "Loto Real", n: "Lotería Real Noche, Loto Pool Noche, Chance Real", d: TODOS, h: 20, m: 0 },
+    { op: "Loto Real", n: "Loto", d: [2, 5], h: 20, m: 0 },
+    { op: "Leidsa", n: "Quiniela Palé, Loto Pool, Pega 3 Más, Super Kino TV", d: L2S, h: 20, m: 55 },
+    { op: "Leidsa", n: "Loto Más", d: [3, 6], h: 20, m: 55 },
+    { op: "Nacional", n: "Quiniela de la noche", d: L2S, h: 21, m: 0 }
+  ];
+  var NOMBRE = { "Nacional": "Lotería Nacional", "Leidsa": "Leidsa", "Loteka": "Loteka", "Loto Real": "Loto Real" };
+  var DIA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var CORTO = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  var RD_MS = 4 * 3600 * 1000;
+
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function hora12(h, m) { var s = h >= 12 ? "p. m." : "a. m."; var hh = h % 12 || 12; return hh + ":" + p2(m) + " " + s; }
+  function dias(d) {
+    if (d.length === 7) return "Todos los días";
+    if (d.length === 6 && d[0] === 1) return "Lunes a sábado";
+    return d.map(function (x) { return DIA[x]; }).join(" y ").replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  // Instante UTC de un sorteo: fecha RD (y, mes, día) + hora RD.
+  function instante(y, mo, da, h, m) { return Date.UTC(y, mo, da, h, m) + RD_MS; }
+  function enZona(ms, zona) {
+    try {
+      return new Intl.DateTimeFormat("es-DO", { timeZone: zona, hour: "numeric", minute: "2-digit", hour12: true, weekday: "short" }).format(new Date(ms));
+    } catch (e) { return "—"; }
+  }
+
+  var filtro = "all", zona = "America/Santo_Domingo";
+  function pintarTabla() {
+    var rd = new Date(Date.now() - RD_MS);
+    var y = rd.getUTCFullYear(), mo = rd.getUTCMonth(), da = rd.getUTCDate(), hoy = rd.getUTCDay();
+    var html = "";
+    SORTEOS.forEach(function (s) {
+      if (filtro !== "all" && s.op !== filtro) return;
+      // próxima fecha en que este sorteo se juega, para convertir la hora con la regla vigente de la otra zona
+      var salto = 0; while (s.d.indexOf((hoy + salto) % 7) < 0) salto++;
+      var ms = instante(y, mo, da + salto, s.h, s.m);
+      var otra = zona === "America/Santo_Domingo" ? "—" : enZona(ms, zona).replace(/^(\S+)\.?,?\s/, "").trim();
+      html += "<tr><td><span class=\"op\">" + NOMBRE[s.op] + "</span></td><td>" + s.n + "</td><td>" + dias(s.d) + "</td><td>" + hora12(s.h, s.m) + "</td><td>" + otra + "</td></tr>";
+    });
+    document.getElementById("rows").innerHTML = html;
+    var sel = document.getElementById("tz");
+    document.getElementById("th-tz").textContent = zona === "America/Santo_Domingo" ? "Tu hora" : "Hora en " + sel.options[sel.selectedIndex].text.split(" (")[0].split(" /")[0];
+  }
+  function proximo() {
+    var ahora = Date.now(), rd = new Date(ahora - RD_MS);
+    var y = rd.getUTCFullYear(), mo = rd.getUTCMonth(), da = rd.getUTCDate(), hoy = rd.getUTCDay();
+    var mejor = null;
+    for (var k = 0; k < 8 && !mejor; k++) {
+      var dia = (hoy + k) % 7;
+      SORTEOS.forEach(function (s) {
+        if (s.d.indexOf(dia) < 0) return;
+        var ms = instante(y, mo, da + k, s.h, s.m);
+        if (ms > ahora && (!mejor || ms < mejor.ms)) mejor = { ms: ms, s: s, dia: dia, k: k };
+      });
+    }
+    document.getElementById("nx-now").textContent = hora12(rd.getUTCHours(), rd.getUTCMinutes());
+    document.getElementById("nx-day").textContent = DIA[hoy].replace(/^./, function (c) { return c.toUpperCase(); }) + ", hora de Santo Domingo";
+    if (!mejor) return;
+    var min = Math.ceil((mejor.ms - ahora) / 60000), h = Math.floor(min / 60);
+    document.getElementById("nx-name").textContent = NOMBRE[mejor.s.op];
+    document.getElementById("nx-when").textContent = mejor.s.n + " · " + (mejor.k === 0 ? "hoy" : CORTO[mejor.dia]) + " " + hora12(mejor.s.h, mejor.s.m);
+    document.getElementById("nx-left").textContent = (h ? h + " h " : "") + (min % 60) + " min";
+  }
+  var botones = document.querySelectorAll(".filters button");
+  for (var i = 0; i < botones.length; i++) {
+    botones[i].addEventListener("click", function () {
+      filtro = this.getAttribute("data-op");
+      for (var j = 0; j < botones.length; j++) botones[j].setAttribute("aria-pressed", botones[j] === this ? "true" : "false");
+      pintarTabla();
+    });
+  }
+  document.getElementById("tz").addEventListener("change", function () { zona = this.value; pintarTabla(); });
+  pintarTabla(); proximo(); setInterval(proximo, 30000);
+})();
+</script>
+</body>
+</html>
